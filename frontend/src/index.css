@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-navy: #102A43;
+  --color-accent: #2563EB;
+  --color-sky: #38BDF8;
+  --color-light-blue: #E0F2FE;
+  --color-bg-main: #F8FAFC;
+  --color-bg-card: #FFFFFF;
+  --color-text-main: #172033;
+  --color-text-muted: #64748B;
+  --color-border-subtle: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F8FAFC;
+    color: #172033;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F8FAFC;
+    color: #172033;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
