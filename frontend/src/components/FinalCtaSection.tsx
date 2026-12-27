@@ -1,4 +1,3 @@
-import { Button } from '@astryxdesign/core/Button'
 import { ArrowRight } from 'lucide-react'
 
 export function FinalCtaSection() {
@@ -13,13 +12,13 @@ export function FinalCtaSection() {
             Explore organized academic resources and take the next step in your learning journey.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Button
-              label="Explore Study Materials"
-              variant="primary"
-              size="lg"
+            <a
               href="#materials"
-              endContent={<ArrowRight size={16} strokeWidth={1.5} />}
-            />
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            >
+              <span>Explore Study Materials</span>
+              <ArrowRight size={16} strokeWidth={1.5} />
+            </a>
             <a
               href="#branches"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-[#38BDF8]/40 bg-transparent px-5 text-[15px] font-medium text-[#FFFFFF] transition-colors hover:border-[#38BDF8] hover:bg-[#FFFFFF]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"

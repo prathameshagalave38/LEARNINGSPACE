@@ -67,7 +67,7 @@ export const PLATFORM_HIGHLIGHTS = [
   { label: 'Engineering Branches', value: 'Multiple Diploma Streams' },
   { label: 'Curriculum Schemes', value: 'K-Scheme & I-Scheme' },
   { label: 'Available Study Materials', value: 'Organized by Subject' },
-  { label: 'Academic Resources', value: 'Notes, PYQs & Syllabi' },
+  { label: 'Academic Resources', value: 'Notes, PYQs & Syllabus' },
 ] as const
 
 export const BRANCHES: BranchItem[] = [
@@ -133,49 +133,49 @@ export const MATERIAL_CATEGORIES: MaterialCategory[] = [
   {
     id: 'notes',
     title: 'Study Notes',
-    description: 'Unit-wise, exam-oriented notes structured for quick revision before unit tests and finals.',
+    description: 'Unit-wise notes for quick exam revision.',
     iconName: 'BookOpen',
   },
   {
     id: 'syllabus',
     title: 'MSBTE Syllabus',
-    description: 'Scheme-separated K-Scheme and I-Scheme syllabus PDFs with course outcomes and weightage.',
+    description: 'K-Scheme & I-Scheme syllabus PDFs.',
     iconName: 'FileText',
   },
   {
     id: 'pyq',
     title: 'Previous Year Question Papers',
-    description: 'Winter and Summer examination papers organized by subject code and academic session.',
+    description: 'Winter & Summer exam question papers.',
     iconName: 'FileQuestion',
   },
   {
     id: 'model-answer',
     title: 'Model Answer Papers',
-    description: 'Step-by-step marking scheme solutions to understand expected answer presentation.',
+    description: 'Official marking scheme solutions.',
     iconName: 'CheckSquare',
   },
   {
     id: 'practical-manuals',
     title: 'Practical Manuals',
-    description: 'Laboratory manuals, experiment procedures, and practical reference guides.',
+    description: 'Lab manuals and experiment guides.',
     iconName: 'Wrench',
   },
   {
     id: 'assignments',
     title: 'Assignments',
-    description: 'Unit-wise practice assignments and question banks for continuous internal assessment.',
+    description: 'Unit-wise practice question banks.',
     iconName: 'ClipboardList',
   },
   {
     id: 'mcq',
     title: 'MCQ Resources',
-    description: 'Topic-wise objective practice sets for online and concept-check assessments.',
+    description: 'Topic-wise objective practice sets.',
     iconName: 'ListChecks',
   },
   {
     id: 'other-resources',
     title: 'Other Academic Resources',
-    description: 'Micro-project reference guides, formula sheets, and supplementary study handouts.',
+    description: 'Formula sheets and micro-project guides.',
     iconName: 'FolderOpen',
   },
 ]
@@ -206,35 +206,35 @@ export const HOW_IT_WORKS_STEPS = [
 export const WHY_CHOOSE_BENEFITS = [
   {
     title: 'Organized Study Resources',
-    description: 'Every document is categorized by branch, scheme, semester, and subject code.',
+    description: 'Sorted by branch, scheme, and semester.',
   },
   {
     title: 'Easy Navigation',
-    description: 'Reach your target subject in four steps or jump directly using keyword search.',
+    description: 'Find any subject in four simple steps.',
   },
   {
-    title: 'Branch-wise & Semester-wise Structure',
-    description: 'Separate K-Scheme and I-Scheme tracks prevent studying outdated syllabi.',
+    title: 'Branch & Semester Structure',
+    description: 'K-Scheme and I-Scheme kept strictly separate.',
   },
   {
     title: 'Convenient PDF Access',
-    description: 'Clean PDF viewing and download flow without misleading pop-ups.',
+    description: 'Clean viewing and direct PDF downloads.',
   },
   {
     title: 'Student-Friendly Interface',
-    description: 'Distraction-free academic layout designed for focused exam preparation.',
+    description: 'Calm, distraction-free study layout.',
   },
   {
     title: 'Mobile-Friendly Experience',
-    description: 'Responsive layout built to work cleanly on phones, tablets, and laptops.',
+    description: 'Works cleanly on phones, tablets, and PCs.',
   },
   {
     title: 'Regular Resource Updates',
-    description: 'Structured catalog maintenance after each Winter and Summer exam cycle.',
+    description: 'Updated after each exam session.',
   },
   {
     title: 'Accessible Learning Materials',
-    description: 'Open public discovery with clear indicators when a resource is not yet available.',
+    description: 'Open access without forced login walls.',
   },
 ] as const
 
@@ -276,42 +276,42 @@ export const POPULAR_SUBJECTS: PopularSubject[] = [
     id: 'c-prog',
     code: 'Illustrative',
     name: 'Programming in C',
-    description: 'Control structures, functions, arrays, pointers, and foundational problem solving.',
+    description: 'Control structures, arrays & pointers.',
     iconName: 'Terminal',
   },
   {
     id: 'java',
     code: 'Illustrative',
     name: 'Java Programming',
-    description: 'Object-oriented programming, inheritance, exception handling, and multithreading.',
+    description: 'OOP, inheritance & exception handling.',
     iconName: 'Code2',
   },
   {
     id: 'dbms',
     code: 'Illustrative',
     name: 'Database Management System',
-    description: 'Relational model, SQL queries, normalization, transactions, and PL/SQL basics.',
+    description: 'Relational model, SQL & normalization.',
     iconName: 'Database',
   },
   {
     id: 'os',
     code: 'Illustrative',
     name: 'Operating System',
-    description: 'Process scheduling, deadlocks, memory management, and file system concepts.',
+    description: 'Scheduling, deadlocks & memory.',
     iconName: 'Cpu',
   },
   {
     id: 'cn',
     code: 'Illustrative',
     name: 'Computer Networks',
-    description: 'OSI and TCP/IP models, routing, switching, and network protocols.',
+    description: 'OSI, TCP/IP & routing protocols.',
     iconName: 'Network',
   },
   {
     id: 'web',
     code: 'Illustrative',
     name: 'Web Development',
-    description: 'HTML, CSS, JavaScript fundamentals, responsive layout, and client-side scripting.',
+    description: 'HTML, CSS, JavaScript & responsive UI.',
     iconName: 'Globe',
   },
 ]

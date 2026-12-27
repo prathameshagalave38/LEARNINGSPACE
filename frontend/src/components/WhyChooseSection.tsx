@@ -1,25 +1,5 @@
-import {
-  BookCheck,
-  Compass,
-  FileDown,
-  FolderKanban,
-  LayoutGrid,
-  RefreshCw,
-  Smartphone,
-  Users,
-} from 'lucide-react'
 import { WHY_CHOOSE_BENEFITS } from '../data/landingData'
-
-const BENEFIT_ICONS = [
-  FolderKanban,
-  Compass,
-  LayoutGrid,
-  FileDown,
-  Users,
-  Smartphone,
-  RefreshCw,
-  BookCheck,
-]
+import { SpriteIcon } from './SpriteIcon'
 
 export function WhyChooseSection() {
   return (
@@ -32,28 +12,33 @@ export function WhyChooseSection() {
           <h2 className="text-[30px] font-semibold tracking-tight text-[#102A43] sm:text-[36px]">
             Designed to Make Learning Simpler
           </h2>
-          <p className="mt-3 text-[16px] leading-[1.6] text-[#64748B]">
+          <p className="mt-2.5 text-[16px] leading-[1.6] text-[#64748B]">
             Built around clarity, scheme accuracy, and reliable access across devices.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_CHOOSE_BENEFITS.map((benefit, idx) => {
-            const IconComponent = BENEFIT_ICONS[idx]
-            return (
-              <div key={benefit.title} className="flex flex-col">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E0F2FE] text-[#102A43]">
-                  <IconComponent size={18} strokeWidth={1.5} />
-                </span>
-                <h3 className="mt-4 text-[16px] font-semibold text-[#102A43]">
-                  {benefit.title}
-                </h3>
-                <p className="mt-1.5 text-[14px] leading-[1.6] text-[#64748B]">
-                  {benefit.description}
-                </p>
-              </div>
-            )
-          })}
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY_CHOOSE_BENEFITS.map((benefit, idx) => (
+            <div
+              key={benefit.title}
+              className="flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-7 text-center"
+            >
+              <SpriteIcon
+                src="/assets/benefits-sprite.png"
+                cols={4}
+                rows={2}
+                index={idx}
+                size={60}
+                label={`${benefit.title} illustration`}
+              />
+              <h3 className="mt-4 text-[16px] font-semibold text-[#102A43]">
+                {benefit.title}
+              </h3>
+              <p className="mt-1.5 text-[13px] leading-[1.5] text-[#64748B]">
+                {benefit.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
