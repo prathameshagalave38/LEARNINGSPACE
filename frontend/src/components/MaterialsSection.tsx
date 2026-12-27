@@ -30,7 +30,7 @@ export function MaterialsSection({ onSelectCategory }: MaterialsSectionProps) {
               className="group flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-8 text-center transition-colors hover:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
               <SpriteIcon
-                src="/assets/materials-sprite.png"
+                src="/assets/materials-sprite.webp"
                 cols={4}
                 rows={2}
                 index={idx}

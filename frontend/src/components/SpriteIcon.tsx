@@ -5,6 +5,7 @@ interface SpriteIconProps {
   index: number
   size?: number
   label: string
+  className?: string
 }
 
 export function SpriteIcon({
@@ -14,6 +15,7 @@ export function SpriteIcon({
   index,
   size = 64,
   label,
+  className = 'mx-auto',
 }: SpriteIconProps) {
   const col = index % cols
   const row = Math.floor(index / cols)
@@ -32,7 +34,7 @@ export function SpriteIcon({
         backgroundPosition: `${posX}% ${posY}%`,
         backgroundRepeat: 'no-repeat',
       }}
-      className="mx-auto shrink-0 rounded-lg bg-[#FFFFFF]"
+      className={`shrink-0 rounded-lg bg-[#FFFFFF] ${className}`}
     />
   )
 }

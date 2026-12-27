@@ -29,7 +29,7 @@ export function BranchesSection({ onSelectBranch }: BranchesSectionProps) {
               className="group flex flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-9 text-center transition-colors hover:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
               <SpriteIcon
-                src="/assets/branches-sprite.png"
+                src="/assets/branches-sprite.webp"
                 cols={4}
                 rows={2}
                 index={idx}

@@ -1,3 +1,5 @@
+import type { ContentRightsStatus } from '../config/contentRights'
+
 export interface BranchItem {
   id: string
   code: string
@@ -38,6 +40,7 @@ export interface SampleResource {
   subjectCode: string
   resourceType: string
   statusLabel: string
+  rightsStatus: ContentRightsStatus
 }
 
 export interface PopularSubject {
@@ -248,6 +251,7 @@ export const SAMPLE_RESOURCES: SampleResource[] = [
     subjectCode: '313302',
     resourceType: 'Previous Year Question Paper',
     statusLabel: 'Sample Preview',
+    rightsStatus: 'Original Learning Space Content',
   },
   {
     id: 'res-2',
@@ -258,6 +262,7 @@ export const SAMPLE_RESOURCES: SampleResource[] = [
     subjectCode: '22412',
     resourceType: 'Model Answer Paper',
     statusLabel: 'Sample Preview',
+    rightsStatus: 'Original Learning Space Content',
   },
   {
     id: 'res-3',
@@ -268,6 +273,7 @@ export const SAMPLE_RESOURCES: SampleResource[] = [
     subjectCode: '312312',
     resourceType: 'MSBTE Syllabus',
     statusLabel: 'Sample Preview',
+    rightsStatus: 'Original Learning Space Content',
   },
 ]
 

@@ -1,4 +1,3 @@
-import { Button } from '@astryxdesign/core/Button'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
@@ -35,11 +34,11 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Left Column: Brand Intro, Headline, Search, CTAs */}
         <div className="lg:col-span-6">
-          <p className="text-[13px] font-medium text-[#2563EB]">
-            Learning Space · MSBTE Diploma Resources
+          <p className="text-[13px] font-medium text-[#64748B]">
+            Learning Space · Independent Diploma Resources
           </p>
 
-          <h1 className="mt-3 text-[36px] font-semibold leading-[1.12] tracking-tight text-[#102A43] sm:text-[48px] lg:text-[54px]">
+          <h1 className="mt-3 text-[36px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#102A43] sm:text-[48px] lg:text-[52px]">
             Learn Better. Grow Further.
           </h1>
 
@@ -49,16 +48,16 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
           </p>
 
           {/* Search Component */}
-          <form onSubmit={handleSubmit} className="mt-7 max-w-[540px]" role="search">
+          <form onSubmit={handleSubmit} className="mt-8 max-w-[540px]" role="search">
             <label htmlFor="hero-resource-search" className="sr-only">
-              Search subjects, notes, syllabus, question papers
+              Search subjects, codes, notes or question papers
             </label>
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:rounded-xl sm:border sm:border-[#E2E8F0] sm:bg-[#F8FAFC] sm:p-1.5 focus-within:border-[#2563EB] focus-within:bg-[#FFFFFF]">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:rounded-xl sm:border sm:border-[#E2E8F0] sm:bg-[#F8FAFC] sm:p-1.5 focus-within:border-[#2563EB] focus-within:bg-[#FFFFFF]">
               <div className="relative flex flex-1 items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] sm:border-0 sm:bg-transparent">
                 <Search
                   size={18}
                   strokeWidth={1.5}
-                  className="pointer-events-none ml-3.5 shrink-0 text-[#64748B]"
+                  className="pointer-events-none ml-3 shrink-0 text-[#64748B]"
                 />
                 <input
                   id="hero-resource-search"
@@ -71,8 +70,8 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
                       onSearchSubmit('')
                     }
                   }}
-                  placeholder="Search subjects, notes, syllabus, question papers..."
-                  className="w-full bg-transparent px-3 py-2.5 text-[15px] text-[#172033] placeholder:text-[#64748B] focus:outline-none"
+                  placeholder="Search subjects, codes, notes or papers"
+                  className="w-full bg-transparent px-3 py-3 text-[15px] text-[#172033] placeholder:text-[#64748B] focus:outline-none"
                 />
                 {query && (
                   <button
@@ -85,12 +84,12 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
                   </button>
                 )}
               </div>
-              <Button
+              <button
                 type="submit"
-                label="Search"
-                variant="primary"
-                size="md"
-              />
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] px-5 text-[14px] font-medium text-[#FFFFFF] transition-[background-color,transform] duration-150 hover:bg-[#1D4ED8] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                Search
+              </button>
             </div>
             {searchFeedback && (
               <p className="mt-2 text-[13px] text-[#2563EB]" role="status">
@@ -121,10 +120,11 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
         <div className="lg:col-span-6">
           <div className="overflow-hidden rounded-2xl bg-[#FFFFFF]">
             <img
-              src="/assets/hero-workspace.png"
+              src="/assets/hero-workspace.webp"
               alt="Modern diploma engineering academic workspace with laptop, engineering textbooks, drafting compass, and digital study notes"
               width={1600}
               height={1200}
+              decoding="async"
               className="h-auto w-full object-contain"
             />
           </div>

@@ -27,7 +27,7 @@ export function PopularSubjectsSection({ onExploreSubject }: PopularSubjectsSect
               className="group flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-6 py-8 text-center transition-colors hover:border-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
               <SpriteIcon
-                src="/assets/subjects-sprite.png"
+                src="/assets/subjects-sprite.webp"
                 cols={3}
                 rows={2}
                 index={idx}

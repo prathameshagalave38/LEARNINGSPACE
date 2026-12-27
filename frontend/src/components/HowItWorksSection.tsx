@@ -31,7 +31,7 @@ export function HowItWorksSection() {
                 className="relative flex items-start gap-4 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 lg:flex-col lg:gap-4"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#102A43] text-[#FFFFFF]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#E0F2FE] text-[#102A43]">
                     <IconComponent size={18} strokeWidth={1.5} />
                   </span>
                   <span className="text-[13px] font-semibold text-[#2563EB] tabular-nums">

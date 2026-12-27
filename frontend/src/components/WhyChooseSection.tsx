@@ -17,24 +17,23 @@ export function WhyChooseSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Clean borderless editorial grid to break repetitive card monotony */}
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_CHOOSE_BENEFITS.map((benefit, idx) => (
-            <div
-              key={benefit.title}
-              className="flex flex-col items-center rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-5 py-7 text-center"
-            >
+            <div key={benefit.title} className="flex flex-col items-start text-left">
               <SpriteIcon
-                src="/assets/benefits-sprite.png"
+                src="/assets/benefits-sprite.webp"
                 cols={4}
                 rows={2}
                 index={idx}
-                size={60}
+                size={52}
                 label={`${benefit.title} illustration`}
+                className="mx-0"
               />
               <h3 className="mt-4 text-[16px] font-semibold text-[#102A43]">
                 {benefit.title}
               </h3>
-              <p className="mt-1.5 text-[13px] leading-[1.5] text-[#64748B]">
+              <p className="mt-1.5 text-[14px] leading-[1.55] text-[#64748B]">
                 {benefit.description}
               </p>
             </div>

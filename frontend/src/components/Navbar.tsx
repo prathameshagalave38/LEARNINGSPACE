@@ -1,33 +1,47 @@
 import { Button } from '@astryxdesign/core/Button'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
+import { navigateTo } from '../config/siteConfig'
 import { NAV_LINKS } from '../data/landingData'
 
 interface NavbarProps {
+  currentPath: string
   activeSection: string
   onAuthNotice: (action: 'Login' | 'Sign Up') => void
 }
 
-export function Navbar({ activeSection, onAuthNotice }: NavbarProps) {
+export function Navbar({ currentPath, activeSection, onAuthNotice }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleNavClick = (href: string, label: string) => {
+    setMobileOpen(false)
+    if (label === 'About Us') {
+      navigateTo('/about')
+      return
+    }
+    const hash = href.startsWith('#') ? href.slice(1) : undefined
+    navigateTo('/', hash)
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Brand */}
         <a
-          href="#home"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault()
+            navigateTo('/')
+          }}
           className="flex items-center gap-2.5 text-[#102A43] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-md"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#102A43] text-[#38BDF8]"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" />
-              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
-            </svg>
-          </span>
+          <img
+            src="/assets/logo-mark.png"
+            alt=""
+            width={38}
+            height={38}
+            className="h-9 w-9 shrink-0 rounded-full object-contain"
+          />
           <span className="text-[17px] font-semibold tracking-tight text-[#102A43]">
             Learning Space
           </span>
@@ -36,11 +50,18 @@ export function Navbar({ activeSection, onAuthNotice }: NavbarProps) {
         {/* Center: Desktop Nav */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.href.slice(1)
+            const isActive =
+              item.label === 'About Us'
+                ? currentPath === '/about'
+                : currentPath === '/' && activeSection === item.href.slice(1)
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={item.label === 'About Us' ? '/about' : `/${item.href}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleNavClick(item.href, item.label)
+                }}
                 className={`rounded-md px-3 py-2 text-[14px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                   isActive
                     ? 'bg-[#E0F2FE] text-[#102A43]'
@@ -58,16 +79,17 @@ export function Navbar({ activeSection, onAuthNotice }: NavbarProps) {
           <button
             type="button"
             onClick={() => onAuthNotice('Login')}
-            className="rounded-md px-3 py-1.5 text-[14px] font-medium text-[#102A43] transition-colors hover:text-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+            className="rounded-lg px-3 py-2 text-[14px] font-medium text-[#102A43] transition-colors hover:text-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
           >
             Login
           </button>
-          <Button
-            label="Sign Up"
-            variant="primary"
-            size="sm"
+          <button
+            type="button"
             onClick={() => onAuthNotice('Sign Up')}
-          />
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-[#2563EB] px-4 text-[14px] font-medium text-[#FFFFFF] transition-[background-color,transform] duration-150 hover:bg-[#1D4ED8] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          >
+            Sign Up
+          </button>
         </div>
 
         {/* Mobile Hamburger */}
@@ -87,12 +109,18 @@ export function Navbar({ activeSection, onAuthNotice }: NavbarProps) {
         <div className="border-t border-[#E2E8F0] bg-[#FFFFFF] px-4 py-4 lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.href.slice(1)
+              const isActive =
+                item.label === 'About Us'
+                  ? currentPath === '/about'
+                  : currentPath === '/' && activeSection === item.href.slice(1)
               return (
                 <a
                   key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  href={item.label === 'About Us' ? '/about' : `/${item.href}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handleNavClick(item.href, item.label)
+                  }}
                   className={`rounded-md px-3 py-2.5 text-[15px] font-medium transition-colors ${
                     isActive
                       ? 'bg-[#E0F2FE] text-[#102A43]'

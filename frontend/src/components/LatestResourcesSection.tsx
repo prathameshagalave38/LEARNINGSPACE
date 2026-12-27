@@ -1,5 +1,6 @@
 import { Button } from '@astryxdesign/core/Button'
 import { ArrowRight, FileText } from 'lucide-react'
+import { filterPublishableResources } from '../config/contentRights'
 import { SAMPLE_RESOURCES } from '../data/landingData'
 
 interface LatestResourcesSectionProps {
@@ -11,9 +12,10 @@ export function LatestResourcesSection({
   searchQuery,
   onViewResource,
 }: LatestResourcesSectionProps) {
+  const publishable = filterPublishableResources(SAMPLE_RESOURCES)
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const filtered = normalizedQuery
-    ? SAMPLE_RESOURCES.filter(
+    ? publishable.filter(
         (item) =>
           item.title.toLowerCase().includes(normalizedQuery) ||
           item.branch.toLowerCase().includes(normalizedQuery) ||
@@ -21,7 +23,7 @@ export function LatestResourcesSection({
           item.subjectCode.toLowerCase().includes(normalizedQuery) ||
           item.resourceType.toLowerCase().includes(normalizedQuery),
       )
-    : SAMPLE_RESOURCES
+    : publishable
 
   return (
     <section id="recent-resources" className="py-16 sm:py-20">

@@ -1,5 +1,5 @@
 import { ArrowUp, Info, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BranchesSection } from './components/BranchesSection'
 import { CookieBanner } from './components/CookieBanner'
 import { ExperiencePreviewSection } from './components/ExperiencePreviewSection'
@@ -12,8 +12,32 @@ import { LatestResourcesSection } from './components/LatestResourcesSection'
 import { MaterialsSection } from './components/MaterialsSection'
 import { Navbar } from './components/Navbar'
 import { PopularSubjectsSection } from './components/PopularSubjectsSection'
+import { SeoHead } from './components/SeoHead'
 import { StatsStrip } from './components/StatsStrip'
 import { WhyChooseSection } from './components/WhyChooseSection'
+import { ROUTES } from './config/siteConfig'
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+)
+const CookiePolicyPage = lazy(() =>
+  import('./pages/CookiePolicyPage').then((m) => ({ default: m.CookiePolicyPage })),
+)
+const CopyrightPolicyPage = lazy(() =>
+  import('./pages/CopyrightPolicyPage').then((m) => ({ default: m.CopyrightPolicyPage })),
+)
+const DisclaimerPage = lazy(() =>
+  import('./pages/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage })),
+)
+const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })))
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+)
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })),
+)
+const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })))
 
 const SECTION_IDS = [
   'home',
@@ -25,15 +49,32 @@ const SECTION_IDS = [
   'faq',
 ]
 
+function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith('/')) {
+    return pathname.slice(0, -1)
+  }
+  return pathname || '/'
+}
+
 export function App() {
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(window.location.pathname))
   const [activeSection, setActiveSection] = useState('home')
   const [searchQuery, setSearchQuery] = useState('')
   const [notice, setNotice] = useState<string | null>(null)
   const [showBackToTop, setShowBackToTop] = useState(false)
 
   useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname))
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
     const handleScroll = () => {
       setShowBackToTop(window.scrollY > 500)
+      if (currentPath !== '/') return
       const scrollPos = window.scrollY + 120
       for (let i = SECTION_IDS.length - 1; i >= 0; i -= 1) {
         const el = document.getElementById(SECTION_IDS[i])
@@ -46,11 +87,7 @@ export function App() {
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const showPreviewNotice = (message: string) => {
-    setNotice(message)
-  }
+  }, [currentPath])
 
   const handleSearchSubmit = (query: string) => {
     setSearchQuery(query)
@@ -59,18 +96,93 @@ export function App() {
     }
   }
 
+  const routeMeta = Object.values(ROUTES).find((r) => r.path === currentPath)
+
+  const renderPage = () => {
+    switch (currentPath) {
+      case '/':
+        return (
+          <main>
+            <HeroSection onSearchSubmit={handleSearchSubmit} />
+            <StatsStrip />
+            <BranchesSection
+              onSelectBranch={(name) =>
+                setNotice(
+                  `${name} catalog view will connect in Phase 1. Preview the interactive layout below.`,
+                )
+              }
+            />
+            <MaterialsSection
+              onSelectCategory={(title) =>
+                setNotice(`${title} filtering will connect to the live catalog in Phase 1.`)
+              }
+            />
+            <HowItWorksSection />
+            <WhyChooseSection />
+            <LatestResourcesSection
+              searchQuery={searchQuery}
+              onViewResource={(title) =>
+                setNotice(
+                  `"${title}" is a sample preview entry. Live PDF access connects in Phase 1.`,
+                )
+              }
+            />
+            <PopularSubjectsSection
+              onExploreSubject={(name) =>
+                setNotice(
+                  `"${name}" is an illustrative subject example. Full subject pages launch in Phase 1.`,
+                )
+              }
+            />
+            <ExperiencePreviewSection />
+            <FaqSection />
+            <FinalCtaSection />
+          </main>
+        )
+      case '/about':
+        return <AboutPage />
+      case '/contact':
+        return <ContactPage />
+      case '/faq':
+        return <FaqPage />
+      case '/privacy-policy':
+        return <PrivacyPolicyPage />
+      case '/terms-and-conditions':
+        return <TermsPage />
+      case '/cookie-policy':
+        return <CookiePolicyPage />
+      case '/disclaimer':
+        return <DisclaimerPage />
+      case '/copyright-policy':
+        return <CopyrightPolicyPage />
+      default:
+        return <NotFoundPage />
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#172033]">
+      <SeoHead
+        title={routeMeta?.title ?? 'Page Not Found – Learning Space'}
+        description={
+          routeMeta?.description ??
+          'The requested page could not be found on Learning Space.'
+        }
+        path={currentPath}
+        breadcrumbLabel={routeMeta?.breadcrumb}
+        isNotFound={!routeMeta}
+      />
+
       <Navbar
+        currentPath={currentPath}
         activeSection={activeSection}
         onAuthNotice={(action) =>
-          showPreviewNotice(
-            `${action} is planned for a future phase. This landing page focuses on public resource discovery.`,
+          setNotice(
+            `${action} is planned for a future phase. This release focuses on public resource discovery and informational pages.`,
           )
         }
       />
 
-      {/* Non-intrusive Preview Status Bar when user clicks planned-phase items */}
       {notice && (
         <div
           role="status"
@@ -93,50 +205,19 @@ export function App() {
         </div>
       )}
 
-      <main>
-        <HeroSection onSearchSubmit={handleSearchSubmit} />
-        <StatsStrip />
-        <BranchesSection
-          onSelectBranch={(name) =>
-            showPreviewNotice(
-              `${name} catalog view will connect in Phase 1. Preview the interactive layout below.`,
-            )
+      {
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-[1240px] px-4 py-16 text-[14px] text-[#64748B]">
+              Loading page...
+            </div>
           }
-        />
-        <MaterialsSection
-          onSelectCategory={(title) =>
-            showPreviewNotice(
-              `${title} filtering will connect to the live catalog in Phase 1.`,
-            )
-          }
-        />
-        <HowItWorksSection />
-        <WhyChooseSection />
-        <LatestResourcesSection
-          searchQuery={searchQuery}
-          onViewResource={(title) =>
-            showPreviewNotice(
-              `"${title}" is a sample preview entry. Live PDF access connects in Phase 1.`,
-            )
-          }
-        />
-        <PopularSubjectsSection
-          onExploreSubject={(name) =>
-            showPreviewNotice(
-              `"${name}" is an illustrative subject example. Full subject pages launch in Phase 1.`,
-            )
-          }
-        />
-        <ExperiencePreviewSection />
-        <FaqSection />
-        <FinalCtaSection />
-      </main>
+        >
+          {renderPage()}
+        </Suspense>
+      }
 
-      <Footer
-        onPlaceholderClick={(label) =>
-          showPreviewNotice(`${label} page will be published prior to public platform launch.`)
-        }
-      />
+      <Footer />
 
       <CookieBanner />
 

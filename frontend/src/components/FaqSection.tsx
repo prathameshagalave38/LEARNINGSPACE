@@ -36,7 +36,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(item.id)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left text-[16px] font-medium text-[#102A43] transition-colors hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] sm:px-6"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16px] font-medium text-[#102A43] transition-colors hover:bg-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2563EB] sm:px-6"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
